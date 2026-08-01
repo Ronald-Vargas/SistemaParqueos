@@ -1,0 +1,98 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Parqueos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card *ngIf="mostrarFormulario">
+    <ion-card-content>
+      <form [formGroup]="formulario" (ngSubmit)="guardar()">
+        <ion-item>
+          <ion-label position="floating">Nombre del parqueo</ion-label>
+          <ion-input formControlName="nombreParqueo"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Dirección</ion-label>
+          <ion-input formControlName="direccion"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Teléfono</ion-label>
+          <ion-input formControlName="telefono"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Capacidad total</ion-label>
+          <ion-input formControlName="capacidadTotal" type="number" min="1"></ion-input>
+        </ion-item>
+
+        <div class="acciones-formulario">
+          <ion-button type="submit">
+            <ion-icon slot="start" name="save-outline"></ion-icon>
+            Guardar
+          </ion-button>
+          <ion-button color="medium" type="button" (click)="cancelar()">
+            <ion-icon slot="start" name="close-outline"></ion-icon>
+            Cancelar
+          </ion-button>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngFor="let parqueo of parqueos">
+    <ion-card-header>
+      <ion-card-title>{{ parqueo.nombreParqueo }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>{{ parqueo.direccion }} · {{ parqueo.telefono || 'Sin teléfono' }}</p>
+      <ion-chip color="primary">Capacidad: {{ parqueo.capacidadTotal }}</ion-chip>
+      <ion-chip color="success">Disponibles: {{ parqueo.espaciosDisponibles }} / {{ parqueo.espaciosTotales }}</ion-chip>
+      <ion-badge [color]="parqueo.activo ? 'success' : 'medium'">
+        {{ parqueo.activo ? 'Activo' : 'Inactivo' }}
+      </ion-badge>
+
+      <div class="acciones-tarjeta">
+        <ion-button fill="clear" (click)="editarParqueo(parqueo)">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" color="danger" (click)="eliminar(parqueo)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" (click)="toggleEspacios(parqueo)">
+          Espacios
+          <ion-icon slot="end" [name]="parqueoExpandidoId === parqueo.parqueoId ? 'chevron-up-outline' : 'chevron-down-outline'"></ion-icon>
+        </ion-button>
+      </div>
+
+      <div *ngIf="parqueoExpandidoId === parqueo.parqueoId" class="seccion-espacios">
+        <ion-list>
+          <ion-item *ngFor="let espacio of espacios">
+            <ion-label>{{ espacio.numeroEspacio }}</ion-label>
+            <ion-badge [color]="espacio.disponible ? 'success' : 'warning'" slot="end">
+              {{ espacio.disponible ? 'Disponible' : 'Ocupado' }}
+            </ion-badge>
+            <ion-button fill="clear" color="danger" (click)="eliminarEspacio(espacio)">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-button>
+          </ion-item>
+        </ion-list>
+
+        <div class="agregar-espacio">
+          <ion-input placeholder="Número de espacio" [(ngModel)]="nuevoNumeroEspacio"></ion-input>
+          <ion-button (click)="agregarEspacio(parqueo.parqueoId)">
+            <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="nuevoParqueo()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

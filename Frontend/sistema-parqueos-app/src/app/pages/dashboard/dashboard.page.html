@@ -1,0 +1,67 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Dashboard</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="cargarResumen($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" size-md="6" size-lg="3">
+        <ion-card color="primary">
+          <ion-card-header>
+            <ion-icon name="car-outline" size="large"></ion-icon>
+            <ion-card-title>{{ resumen.vehiculosIngresadosHoy }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>Vehículos ingresados hoy</ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="12" size-md="6" size-lg="3">
+        <ion-card color="success">
+          <ion-card-header>
+            <ion-icon name="business-outline" size="large"></ion-icon>
+            <ion-card-title>{{ resumen.espaciosDisponibles }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>Espacios disponibles</ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="12" size-md="6" size-lg="3">
+        <ion-card color="warning">
+          <ion-card-header>
+            <ion-icon name="cash-outline" size="large"></ion-icon>
+            <ion-card-title>{{ resumen.facturacionDiaria | monedaCrc }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>Facturación diaria</ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="12" size-md="6" size-lg="3">
+        <ion-card color="tertiary">
+          <ion-card-header>
+            <ion-icon name="calendar-outline" size="large"></ion-icon>
+            <ion-card-title>{{ resumen.facturacionMensual | monedaCrc }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>Facturación mensual</ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Facturación</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <canvas #graficoFacturacion></canvas>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <Folder Include="Implementaciones\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\SistemaParqueos.Dominio\SistemaParqueos.Dominio.csproj" />
+      <ProjectReference Include="..\SistemaParqueos.Utilitarios\SistemaParqueos.Utilitarios.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.10" />
+      <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.22.0" />
+    </ItemGroup>
+
+</Project>

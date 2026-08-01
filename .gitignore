@@ -1,0 +1,16 @@
+# .NET (backend)
+backend/**/bin/
+backend/**/obj/
+backend/**/.vs/
+*.user
+
+# Angular / Ionic (frontend)
+frontend/node_modules/
+frontend/www/
+frontend/.angular/
+frontend/android/
+frontend/ios/
+frontend/.idea/
+
+# General
+.DS_Store

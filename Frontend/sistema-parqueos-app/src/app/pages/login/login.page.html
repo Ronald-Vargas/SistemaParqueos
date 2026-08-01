@@ -1,0 +1,31 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Sistema de Gestión de Parqueos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="contenedor-login">
+    <h1>Iniciar sesión</h1>
+
+    <form [formGroup]="formulario" (ngSubmit)="iniciarSesion()">
+      <ion-item>
+        <ion-icon slot="start" name="person-outline"></ion-icon>
+        <ion-label position="floating">Usuario</ion-label>
+        <ion-input formControlName="usuario" type="text" autocomplete="username"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+        <ion-label position="floating">Contraseña</ion-label>
+        <ion-input formControlName="password" type="password" autocomplete="current-password"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" type="submit" class="ion-margin-top" [disabled]="cargando">
+        {{ cargando ? 'Ingresando...' : 'Ingresar' }}
+      </ion-button>
+    </form>
+
+    <p class="ayuda">Usuario por defecto: <strong>admin</strong> / Contraseña: <strong>admin123</strong></p>
+  </div>
+</ion-content>

@@ -1,0 +1,23 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Facturas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-list>
+    <ion-item *ngFor="let factura of facturas">
+      <ion-label>
+        <h2>Factura #{{ factura.facturaId }} — {{ factura.placa }}</h2>
+        <p>{{ factura.clienteNombre }} · {{ factura.fechaFactura | date: 'short' }}</p>
+        <p>Horas cobradas: {{ factura.horasCobradas }} · Monto: {{ factura.montoTotal | monedaCrc }}</p>
+      </ion-label>
+      <ion-button fill="clear" color="danger" (click)="eliminar(factura)">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

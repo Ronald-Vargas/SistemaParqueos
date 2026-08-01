@@ -1,0 +1,11 @@
+/home/ronald/RiderProjects/SistemaParqueos/SistemaParqueos.Utilitarios/bin/Debug/net10.0/SistemaParqueos.Utilitarios.deps.json
+/home/ronald/RiderProjects/SistemaParqueos/SistemaParqueos.Utilitarios/bin/Debug/net10.0/SistemaParqueos.Utilitarios.dll
+/home/ronald/RiderProjects/SistemaParqueos/SistemaParqueos.Utilitarios/bin/Debug/net10.0/SistemaParqueos.Utilitarios.pdb
+/home/ronald/RiderProjects/SistemaParqueos/SistemaParqueos.Utilitarios/obj/Debug/net10.0/SistemaParqueos.Utilitarios.GeneratedMSBuildEditorConfig.editorconfig
+/home/ronald/RiderProjects/SistemaParqueos/SistemaParqueos.Utilitarios/obj/Debug/net10.0/SistemaParqueos.Utilitarios.AssemblyInfoInputs.cache
+/home/ronald/RiderProjects/SistemaParqueos/SistemaParqueos.Utilitarios/obj/Debug/net10.0/SistemaParqueos.Utilitarios.AssemblyInfo.cs
+/home/ronald/RiderProjects/SistemaParqueos/SistemaParqueos.Utilitarios/obj/Debug/net10.0/SistemaParqueos.Utilitarios.csproj.CoreCompileInputs.cache
+/home/ronald/RiderProjects/SistemaParqueos/SistemaParqueos.Utilitarios/obj/Debug/net10.0/SistemaParqueos.Utilitarios.dll
+/home/ronald/RiderProjects/SistemaParqueos/SistemaParqueos.Utilitarios/obj/Debug/net10.0/refint/SistemaParqueos.Utilitarios.dll
+/home/ronald/RiderProjects/SistemaParqueos/SistemaParqueos.Utilitarios/obj/Debug/net10.0/SistemaParqueos.Utilitarios.pdb
+/home/ronald/RiderProjects/SistemaParqueos/SistemaParqueos.Utilitarios/obj/Debug/net10.0/ref/SistemaParqueos.Utilitarios.dll

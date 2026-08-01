@@ -1,0 +1,87 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Vehículos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="nuevoTipoVehiculo()">+ Tipo</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card *ngIf="mostrarFormulario">
+    <ion-card-content>
+      <form [formGroup]="formulario" (ngSubmit)="guardar()">
+        <ion-item>
+          <ion-label position="floating">Cliente</ion-label>
+          <ion-select formControlName="clienteId" interface="popover">
+            <ion-select-option *ngFor="let cliente of clientes" [value]="cliente.clienteId">
+              {{ cliente.nombre }} {{ cliente.apellidos }} ({{ cliente.cedula }})
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Tipo de vehículo</ion-label>
+          <ion-select formControlName="tipoVehiculoId" interface="popover">
+            <ion-select-option *ngFor="let tipo of tiposVehiculo" [value]="tipo.tipoVehiculoId">
+              {{ tipo.descripcion }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Placa</ion-label>
+          <ion-input formControlName="placa"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Marca</ion-label>
+          <ion-input formControlName="marca"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Modelo</ion-label>
+          <ion-input formControlName="modelo"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Color</ion-label>
+          <ion-input formControlName="color"></ion-input>
+        </ion-item>
+
+        <div class="acciones-formulario">
+          <ion-button type="submit">
+            <ion-icon slot="start" name="save-outline"></ion-icon>
+            Guardar
+          </ion-button>
+          <ion-button color="medium" type="button" (click)="cancelar()">
+            <ion-icon slot="start" name="close-outline"></ion-icon>
+            Cancelar
+          </ion-button>
+        </div>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list>
+    <ion-item *ngFor="let vehiculo of vehiculos">
+      <ion-label>
+        <h2>{{ vehiculo.placa }} — {{ vehiculo.marca }} {{ vehiculo.modelo }}</h2>
+        <p>{{ vehiculo.clienteNombre }} · {{ vehiculo.tipoVehiculoDescripcion }} · {{ vehiculo.color }}</p>
+      </ion-label>
+      <ion-badge [color]="vehiculo.activo ? 'success' : 'medium'" slot="end">
+        {{ vehiculo.activo ? 'Activo' : 'Inactivo' }}
+      </ion-badge>
+      <ion-button fill="clear" (click)="editarVehiculo(vehiculo)">
+        <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" color="danger" (click)="eliminar(vehiculo)">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="nuevoVehiculo()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

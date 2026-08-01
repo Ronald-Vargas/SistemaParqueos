@@ -1,0 +1,30 @@
+<ion-app>
+  <ion-split-pane contentId="contenido-principal" [disabled]="!mostrarMenu">
+    <ion-menu contentId="contenido-principal" *ngIf="mostrarMenu">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>Parqueos</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <ion-list lines="none">
+          <ion-menu-toggle auto-hide="false" *ngFor="let opcion of opcionesMenu">
+            <ion-item [routerLink]="opcion.url" routerLinkActive="selected" button>
+              <ion-icon slot="start" [name]="opcion.icono"></ion-icon>
+              <ion-label>{{ opcion.titulo }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+          <ion-menu-toggle auto-hide="false">
+            <ion-item button (click)="cerrarSesion()">
+              <ion-icon slot="start" name="log-out-outline"></ion-icon>
+              <ion-label>Cerrar sesión</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+    <div class="ion-page" id="contenido-principal">
+      <ion-router-outlet></ion-router-outlet>
+    </div>
+  </ion-split-pane>
+</ion-app>

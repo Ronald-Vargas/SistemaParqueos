@@ -1,0 +1,54 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+/* SweetAlert2 (se importa explícitamente para asegurar que sus estilos siempre se carguen) */
+@import 'sweetalert2/dist/sweetalert2.min.css';
+
+/**
+ * Fix: en plataforma "mobile web", Ionic pone <body> en position:fixed con un
+ * transform, lo que convierte a <body> en el "containing block" de cualquier
+ * descendiente position:fixed (como el backdrop de SweetAlert2). Como <body>
+ * termina con height:0, el modal de SweetAlert2 se recorta y solo se ve una
+ * franja. Forzamos el tamaño con unidades de viewport (vh/vw), que siempre
+ * se calculan contra la pantalla real sin importar el containing block.
+ */
+.swal2-container {
+  height: 100dvh !important;
+  width: 100dvw !important;
+}
+

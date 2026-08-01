@@ -1,0 +1,54 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Ingresos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-content>
+      <form [formGroup]="formulario" (ngSubmit)="registrarIngreso()">
+        <ion-item>
+          <ion-label position="floating">Vehículo</ion-label>
+          <ion-select formControlName="vehiculoId" interface="popover">
+            <ion-select-option *ngFor="let vehiculo of vehiculos" [value]="vehiculo.vehiculoId">
+              {{ vehiculo.placa }} — {{ vehiculo.marca }} ({{ vehiculo.clienteNombre }})
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Parqueo</ion-label>
+          <ion-select formControlName="parqueoId" interface="popover">
+            <ion-select-option *ngFor="let parqueo of parqueos" [value]="parqueo.parqueoId">
+              {{ parqueo.nombreParqueo }} ({{ parqueo.espaciosDisponibles }} disponibles)
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-button expand="block" type="submit" class="ion-margin-top">
+          <ion-icon slot="start" name="log-in-outline"></ion-icon>
+          Registrar ingreso
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list>
+    <ion-item *ngFor="let ingreso of ingresos">
+      <ion-label>
+        <h2>{{ ingreso.placa }} — {{ ingreso.nombreParqueo }} ({{ ingreso.numeroEspacio }})</h2>
+        <p>Ingreso: {{ ingreso.fechaIngreso | date: 'short' }}</p>
+        <p *ngIf="ingreso.fechaSalida">Salida: {{ ingreso.fechaSalida | date: 'short' }}</p>
+      </ion-label>
+      <ion-badge [color]="ingreso.estado === estadoActivo ? 'success' : 'medium'" slot="end">
+        {{ ingreso.estado }}
+      </ion-badge>
+      <ion-button *ngIf="ingreso.estado === estadoActivo" fill="clear" color="warning" (click)="registrarSalida(ingreso)">
+        <ion-icon slot="icon-only" name="exit-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>
